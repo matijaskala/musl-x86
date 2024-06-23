@@ -41,6 +41,7 @@ static char *stpncpy_internal_naive(char *dest, const char *src, size_t n) {
 	return dest + n;
 }
 
+__attribute__((__target__("sse2")))
 static char *stpncpy_internal_sse2(char *dest, const char *src, size_t n) {
 	const __m128i zero = _mm_set1_epi8(0);
 	if (n < 128) {
